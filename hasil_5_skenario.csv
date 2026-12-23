@@ -1,0 +1,6 @@
+Skenario,Input,Aktual (cnt),Prediksi (cnt),Absolut Error
+Uji 1,season=4; yr=1; mnth=12; holiday=0; weekday=2; workingday=1; weathersit=1; temp=0.476; atemp=0.469; hum=0.734; windspeed=0.174,6606,5922,683.79
+Uji 2,season=1; yr=0; mnth=2; holiday=0; weekday=4; workingday=1; weathersit=1; temp=0.187; atemp=0.178; hum=0.438; windspeed=0.278,1550,1350,199.62
+Uji 3,season=4; yr=0; mnth=10; holiday=0; weekday=5; workingday=1; weathersit=2; temp=0.331; atemp=0.319; hum=0.586; windspeed=0.229,3747,3508,238.84
+Uji 4,season=2; yr=1; mnth=4; holiday=0; weekday=0; workingday=0; weathersit=2; temp=0.426; atemp=0.417; hum=0.676; windspeed=0.172,6041,4717,1324.07
+Uji 5,season=4; yr=1; mnth=9; holiday=0; weekday=2; workingday=1; weathersit=1; temp=0.550; atemp=0.544; hum=0.570; windspeed=0.236,7538,7412,125.56
