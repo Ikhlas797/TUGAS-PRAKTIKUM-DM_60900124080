@@ -74,6 +74,38 @@ if st.button("Prediksi jumlah penyewaan", type="primary", use_container_width=Tr
     except Exception as exc:
         st.error(f"Prediksi gagal dilakukan: {exc}")
 
+
+st.divider()
+st.subheader("Evaluasi Model")
+
+st.write(
+    "Evaluasi dilakukan menggunakan 147 data Testing yang tidak digunakan "
+    "saat pelatihan model."
+)
+
+metric1, metric2, metric3 = st.columns(3)
+metric1.metric("MAE", "583,02")
+metric2.metric("RMSE", "796,46")
+metric3.metric("R² Score", "0,8418")
+
+train_col, test_col = st.columns(2)
+train_col.metric("Data Training", "584")
+test_col.metric("Data Testing", "147")
+
+with st.expander("Interpretasi hasil evaluasi"):
+    st.markdown("""
+    - **MAE 583,02:** rata-rata selisih absolut antara prediksi dan nilai aktual
+      sekitar 583 peminjaman sepeda.
+    - **RMSE 796,46:** ukuran kesalahan prediksi yang memberi penalti lebih besar
+      terhadap kesalahan yang besar.
+    - **R² Score 0,8418:** model dapat menjelaskan sekitar 84,18% variasi jumlah
+      peminjaman sepeda pada data Testing.
+
+    Nilai MAE dan RMSE yang lebih kecil umumnya lebih baik jika dibandingkan
+    pada target dan skala data yang sama. Nilai R² yang semakin mendekati 1
+    menunjukkan kemampuan model menjelaskan variasi target yang semakin tinggi.
+    """)
+
 with st.expander("Informasi model dan dataset"):
     st.markdown("""
     - **Algoritma:** Linear Regression.
@@ -86,11 +118,3 @@ with st.expander("Informasi model dan dataset"):
       merupakan komponen pembentuk target `cnt` dan dapat menyebabkan target leakage.
     """)
     st.write("Evaluasi model dilakukan pada data uji terpisah. Lihat `laporan_pengujian.md` untuk hasil metrik dan lima skenario uji.")
-
-st.subheader("Evaluasi Model")
-
-col1, col2, col3 = st.columns(3)
-
-col1.metric("MAE", "583.02")
-col2.metric("RMSE", "796.46")
-col3.metric("R² Score", "0.8418")
