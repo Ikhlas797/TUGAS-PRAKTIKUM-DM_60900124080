@@ -86,3 +86,11 @@ with st.expander("Informasi model dan dataset"):
       merupakan komponen pembentuk target `cnt` dan dapat menyebabkan target leakage.
     """)
     st.write("Evaluasi model dilakukan pada data uji terpisah. Lihat `laporan_pengujian.md` untuk hasil metrik dan lima skenario uji.")
+
+st.subheader("Evaluasi Model")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("MAE", "583.02")
+col2.metric("RMSE", "796.46")
+col3.metric("R² Score", "0.8418")
